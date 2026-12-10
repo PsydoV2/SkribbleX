@@ -29,10 +29,10 @@ const envSchema = z.object({
   // Discord OAuth2 (see src/controllers/discord.controller.ts)
   DISCORD_CLIENT_ID: z.string().min(1),
   DISCORD_CLIENT_SECRET: z.string().min(1),
-  DISCORD_REDIRECT_URI: z
-    .string()
-    .min(1)
-    .default("https://skribblex.sfalter.de/"),
+  // Optional: Discord Activities authorize without a redirect_uri, so the
+  // token exchange must not send one either (it would fail with
+  // "invalid_grant"). Only set this if your authorize call uses one.
+  DISCORD_REDIRECT_URI: z.string().min(1).optional(),
 });
 
 const parsed = envSchema.safeParse(process.env);

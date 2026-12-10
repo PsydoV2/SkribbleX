@@ -2,7 +2,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { getSocket } from "@/socket";
-import { getDiscordUser, isInDiscordActivity, guestAvatarUrl, subscribeToVoiceUpdates } from "@/lib/discord";
+import { getDiscordUser, getDiscordAuthError, isInDiscordActivity, guestAvatarUrl, subscribeToVoiceUpdates } from "@/lib/discord";
 import { socketService } from "@/service/socket.service";
 import { useGameSocket } from "@/hooks/useGameSocket";
 import { useToast } from "@/hooks/ToastContext";
@@ -39,6 +39,10 @@ export default function GamePage() {
       // Inside Discord Activity: fetch real Discord user
       getDiscordUser()
         .then((u) => {
+          const authErr = getDiscordAuthError();
+          if (authErr) {
+            showToast("error", `Discord login failed (${authErr})`, 15000);
+          }
           setUser(u);
           setScreen("select");
           // After SDK is ready, subscribe to voice state changes

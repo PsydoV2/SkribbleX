@@ -8,6 +8,7 @@ let sdkPromise: Promise<DiscordUser> | null = null;
 let discordSdkInstance: any = null;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let discordEvents: any = null; // Wird jetzt dynamisch im init befüllt
+let authError: string | null = null;
 
 /** Prüft zuverlässig via Domain, ob die App im Discord-Iframe läuft */
 export function isInDiscordActivity(): boolean {
@@ -53,6 +54,7 @@ async function initDiscord(): Promise<DiscordUser> {
     return mockUser();
   }
 
+  let step = "load SDK";
   try {
     const { DiscordSDK, patchUrlMappings, Events } =
       await import("@discord/embedded-app-sdk");
@@ -69,62 +71,65 @@ async function initDiscord(): Promise<DiscordUser> {
       },
     ]);
 
+    step = "SDK ready";
     const sdk = new DiscordSDK(clientId);
     discordSdkInstance = sdk;
 
     await Promise.race([
       sdk.ready(),
       new Promise((_, reject) =>
-        setTimeout(() => reject(new Error("SDK ready() timeout")), 8000),
+        setTimeout(() => reject(new Error("timeout after 8s")), 8000),
       ),
     ]);
 
-    // 2. Autorisierung (Code anfordern)
+    // 2. Autorisierung (Code anfordern) — Activities nutzen KEINE redirect_uri
+    step = "authorize";
     const { code } = await sdk.commands.authorize({
       client_id: clientId,
       response_type: "code",
       state: "",
       prompt: "none",
       scope: ["identify"],
-      // Wir casten das Objekt zu 'any', damit TS den Fehler ignoriert,
-      // aber die Eigenschaft trotzdem zur Laufzeit gesendet wird.
-      redirect_uri: "https://skribblex.sfalter.de/",
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } as any);
+    });
 
     // 3. Token Exchange über dein Backend Proxy (/backend/...)
+    step = "token exchange";
     const tokenRes = await fetch("/backend/api/discord/token", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ code }),
     });
 
-    if (!tokenRes.ok) throw new Error("Token exchange failed");
+    if (!tokenRes.ok) throw new Error(`HTTP ${tokenRes.status}`);
     const { access_token } = await tokenRes.json();
 
-    // 4. Authentifizierung
-    await sdk.commands.authenticate({ access_token });
-
-    // 5. Benutzerdaten von Discord API abrufen
-    const userRes = await fetch("https://discord.com/api/users/@me", {
-      headers: { Authorization: `Bearer ${access_token}` },
-    });
-
-    if (!userRes.ok) throw new Error("Failed to fetch Discord user profile");
-    const user = await userRes.json();
+    // 4. Authentifizierung — liefert den User direkt mit, kein extra
+    //    Request an discord.com nötig (der wäre durch die CSP blockiert)
+    step = "authenticate";
+    const auth = await sdk.commands.authenticate({ access_token });
+    if (!auth?.user) throw new Error("no user in authenticate response");
+    const user = auth.user;
 
     console.log("[discord] Authenticated as:", user.username);
+    authError = null;
 
     return {
       id: user.id,
       username: user.global_name ?? user.username,
       discriminator: user.discriminator || "0",
-      avatar: user.avatar, // Der Hash für das Profilbild
+      avatar: user.avatar ?? null, // Der Hash für das Profilbild
     };
   } catch (err) {
-    console.error("[discord] Initialization failed:", err);
+    const msg = err instanceof Error ? err.message : JSON.stringify(err);
+    authError = `${step}: ${msg}`;
+    console.error("[discord] Initialization failed at", authError, err);
     return mockUser();
   }
+}
+
+/** Last Discord login error ("<step>: <message>"), or null if login worked. */
+export function getDiscordAuthError(): string | null {
+  return authError;
 }
 
 export function avatarUrl(userId: string, avatarInput: string | null): string {

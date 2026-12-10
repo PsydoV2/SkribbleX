@@ -137,7 +137,6 @@ NODE_ENV=development
 HTTPPORT=8444
 DISCORD_CLIENT_ID=123456789012345678
 DISCORD_CLIENT_SECRET=your-client-secret
-DISCORD_REDIRECT_URI=https://your-domain.com/
 ```
 
 The backend defaults to `http://localhost:8444`. See `SkribbleX-BackEnd/.env.example` for all options.

@@ -1,6 +1,8 @@
 # SkribbleX — Frontend
 
 > Next.js + TypeScript frontend for the SkribbleX Discord Activity.
+>
+> **Play now:** https://skribblex.sfalter.de — free multiplayer drawing & guessing game for Discord and the browser.
 
 ---
 
@@ -12,7 +14,7 @@ The SkribbleX frontend is a Next.js application that runs as a **Discord Activit
 
 ## Tech Stack
 
-- **Framework:** Next.js 14 (App Router) + TypeScript
+- **Framework:** Next.js 16 (App Router, static export) + TypeScript
 - **Drawing:** HTML Canvas API (custom engine — no canvas library)
 - **Animations:** Framer Motion
 - **Real-time:** socket.io-client

@@ -6,6 +6,7 @@ import "@/styles/globals.css";
 import { ToastProvider } from "@/hooks/ToastContext";
 import DiscordParamManager from "@/components/DiscordParamManager";
 import PwaManager from "@/components/PwaManager";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 // Self-hosted at build time — no runtime request to Google, which the
 // Discord Activity CSP would block anyway.
@@ -16,20 +17,28 @@ const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
 });
 
-const SITE_URL = "https://skribblex.sfalter.de";
-const TITLE = "SkribbleX";
-const DESCRIPTION = "A fast, modern multiplayer drawing & guessing game.";
-const OG_IMAGE = {
-  url: "/og-image.png",
-  width: 1200,
-  height: 630,
-  alt: "SkribbleX — Draw. Guess. Win.",
-};
+const TITLE = SITE_NAME;
 
+// Defaults for every route; pages override title/description/canonical/OG via
+// pageMetadata() from @/lib/site.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: TITLE,
-  description: DESCRIPTION,
+  title: { default: DEFAULT_TITLE, template: `%s — ${SITE_NAME}` },
+  description: DEFAULT_DESCRIPTION,
+  keywords: [
+    "drawing game",
+    "guessing game",
+    "multiplayer drawing game",
+    "Discord activity",
+    "Discord game",
+    "skribbl.io alternative",
+    "pictionary online",
+    "Zeichenspiel",
+    "Montagsmaler online",
+  ],
+  authors: [{ name: "Sebastian Falter", url: "https://github.com/PsydoV2" }],
+  creator: "Sebastian Falter",
+  category: "games",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
@@ -45,18 +54,19 @@ export const metadata: Metadata = {
     title: TITLE,
     statusBarStyle: "black-translucent",
   },
+  // No og:url / canonical here — they'd be inherited by every route. Each page
+  // sets its own via pageMetadata().
   openGraph: {
     type: "website",
-    url: "/",
-    siteName: TITLE,
-    title: TITLE,
-    description: DESCRIPTION,
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     images: [OG_IMAGE.url],
   },
 };

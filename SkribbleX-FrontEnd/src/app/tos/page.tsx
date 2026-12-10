@@ -1,10 +1,14 @@
 // src/app/tos/page.tsx
 import Link from "next/link";
+import { pageMetadata } from "@/lib/site";
 import styles from "./tos.module.css";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Terms of Service — SkribbleX",
-};
+  description:
+    "Terms of Service for SkribbleX, the free and open-source multiplayer drawing & guessing game for Discord and the browser.",
+  path: "/tos/",
+});
 
 export default function TOS() {
   return (
@@ -64,7 +68,7 @@ export default function TOS() {
       </main>
 
       <footer className={styles.footer}>
-        <Link href="/privacy">Privacy Policy</Link>
+        <Link href="/privacy/">Privacy Policy</Link>
         <Link href="/">Home</Link>
       </footer>
     </div>

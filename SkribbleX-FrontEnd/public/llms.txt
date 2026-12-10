@@ -1,0 +1,31 @@
+# SkribbleX
+
+> SkribbleX is a free, open-source multiplayer drawing & guessing game. One player draws a word, everyone else guesses it in the chat. It runs natively inside Discord voice channels as a Discord Activity and in any web browser — no account, no download, no ads.
+
+## Key facts
+
+- Price: free, no ads, no paywall
+- License: MIT (open source) — https://github.com/PsydoV2/SkribbleX
+- Platforms: Discord Activity (desktop & mobile) and any modern web browser; installable as a PWA
+- Players: at least 2, no fixed upper limit (best with about 3–10)
+- Rounds: host chooses 2–10 rounds; in each round one player draws for up to 80 seconds
+- Words: English and German, about 460 words per language in 8 categories (animals, food & drinks, sports, jobs, nature, objects, fantasy & mythology, vehicles)
+- Accounts: none needed — browser players pick a name, Discord players use their Discord profile
+- Privacy: no cookies; game state is kept in memory only and deleted when the session ends
+- Similar to: skribbl.io, Pictionary, Montagsmaler — built specifically for Discord voice channels
+
+## How to play
+
+1. Open a room: start SkribbleX from the Activities menu in a Discord voice channel, or open https://skribblex.sfalter.de/game/ in a browser and create a room.
+2. Invite friends: in Discord everyone in the call can join; in the browser share the 6-character room code.
+3. Draw: the drawer picks one of 3 words and draws it within 80 seconds; letters are revealed over time as hints.
+4. Guess: everyone else types guesses; faster correct guesses score more points. Highest score after the last round wins.
+
+## Pages
+
+- [Home (English)](https://skribblex.sfalter.de/): overview, how to play, features, FAQ
+- [Startseite (Deutsch)](https://skribblex.sfalter.de/de/): German overview
+- [Play](https://skribblex.sfalter.de/game/): create or join a game room
+- [Privacy Policy](https://skribblex.sfalter.de/privacy/)
+- [Terms of Service](https://skribblex.sfalter.de/tos/)
+- [Source code](https://github.com/PsydoV2/SkribbleX)

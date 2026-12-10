@@ -1,10 +1,14 @@
 // src/app/privacy/page.tsx
 import Link from "next/link";
+import { pageMetadata } from "@/lib/site";
 import styles from "./privacy.module.css";
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy — SkribbleX",
-};
+  description:
+    "How SkribbleX handles your data: no accounts, no cookies, game data only in memory, and cookieless self-hosted analytics.",
+  path: "/privacy/",
+});
 
 export default function Privacy() {
   return (
@@ -18,7 +22,7 @@ export default function Privacy() {
       <main className={styles.content}>
         <p className={styles.eyebrow}>Legal</p>
         <h1 className={styles.title}>Privacy Policy</h1>
-        <p className={styles.updated}>Last updated: March 2025</p>
+        <p className={styles.updated}>Last updated: December 2026</p>
 
         <Section title="1. Overview">
           SkribbleX is designed with privacy in mind. We collect the minimum
@@ -39,9 +43,15 @@ export default function Privacy() {
           restarts. No game data is stored permanently.
         </Section>
 
-        <Section title="4. Cookies & Tracking">
-          SkribbleX does not use cookies, tracking pixels, analytics services,
-          or any third-party data collection tools.
+        <Section title="4. Cookies & Analytics">
+          SkribbleX does not use cookies, tracking pixels or third-party
+          advertising tools. To understand how the website is used, we run a
+          self-hosted, cookieless analytics service based on Umami
+          (webstats.sfalter.de). It records aggregated, anonymous usage data
+          such as visited pages, referrer, browser, device type and country,
+          plus technical error reports with URLs and e-mail addresses removed.
+          It does not build personal profiles and the data is not shared with
+          third parties.
         </Section>
 
         <Section title="5. Third-Party Services">
@@ -73,7 +83,7 @@ export default function Privacy() {
       </main>
 
       <footer className={styles.footer}>
-        <Link href="/tos">Terms of Service</Link>
+        <Link href="/tos/">Terms of Service</Link>
         <Link href="/">Home</Link>
       </footer>
     </div>

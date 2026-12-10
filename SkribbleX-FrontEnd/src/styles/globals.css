@@ -265,6 +265,12 @@ input {
 .btnPrimary:hover:not(:disabled) {
   background: var(--primary-hover);
 }
+.btnPrimary:disabled {
+  opacity: 1;
+  background: var(--bg-raised);
+  color: var(--text-dim);
+  box-shadow: none;
+}
 
 .btnSecondary {
   background: var(--bg-light);

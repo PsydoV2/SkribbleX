@@ -1,0 +1,8 @@
+# Allow SkribbleX to be embedded as a Discord Activity.
+# The server (Plesk/Apache) sends "X-Frame-Options: SAMEORIGIN" by default,
+# which makes Discord's iframe show a blank white screen.
+<IfModule mod_headers.c>
+  Header always unset X-Frame-Options
+  Header unset X-Frame-Options
+  Header always set Content-Security-Policy "frame-ancestors 'self' https://discord.com https://*.discord.com https://*.discordsays.com"
+</IfModule>

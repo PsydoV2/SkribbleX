@@ -3,6 +3,7 @@
 import { env } from "./config/env.config";
 import express from "express";
 import cors from "cors";
+import { isOriginAllowed } from "./utils/cors.util";
 import helmet from "helmet";
 import http from "node:http";
 import { json } from "body-parser";
@@ -59,11 +60,7 @@ const startServer = async () => {
   app.use(
     cors({
       origin: (origin, callback) => {
-        if (
-          !origin ||
-          allowedOrigins.includes("*") ||
-          allowedOrigins.includes(origin)
-        ) {
+        if (isOriginAllowed(origin, allowedOrigins)) {
           callback(null, true);
         } else {
           callback(

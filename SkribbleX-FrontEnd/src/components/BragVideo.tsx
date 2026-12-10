@@ -5,6 +5,8 @@ import { FaVolumeMute, FaVolumeUp } from "react-icons/fa";
 import styles from "@/styles/BragVideo.module.css";
 
 const SRC = "/brag.mp4";
+// Still from the trailer — shown before the lazy-loaded video kicks in
+const POSTER = "/brag.jpg";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 function subscribeReducedMotion(onChange: () => void) {
@@ -70,6 +72,7 @@ export default function BragVideo() {
         ref={videoRef}
         className={styles.video}
         src={shouldLoad ? SRC : undefined}
+        poster={POSTER}
         preload={shouldLoad ? "auto" : "none"}
         muted
         loop

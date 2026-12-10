@@ -4,6 +4,7 @@ import { LuArrowRight, LuGithub } from "react-icons/lu";
 import styles from "./page.module.css";
 import BragVideo from "@/components/BragVideo";
 import Brand from "@/components/ui/Brand";
+import InstallButton from "@/components/InstallButton";
 
 const GITHUB = "https://github.com/PsydoV2/SkribbleX";
 
@@ -14,6 +15,7 @@ export default function Home() {
       <nav className={styles.nav}>
         <Brand size="sm" />
         <div className={styles.navLinks}>
+          <InstallButton className={`btn btnGhost btnSm ${styles.navInstall}`} />
           <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="btn btnGhost btnSm">
             <LuGithub /> GitHub
           </a>
@@ -97,9 +99,12 @@ export default function Home() {
           <h2 className={styles.bannerTitle}>Ready to play?</h2>
           <p className={styles.bannerSub}>No account, no download — just open a room.</p>
         </div>
-        <Link href="/game" className="btn btnPrimary btnLg">
-          Open the game <LuArrowRight />
-        </Link>
+        <div className={styles.bannerActions}>
+          <InstallButton className="btn btnSecondary btnLg" />
+          <Link href="/game" className="btn btnPrimary btnLg">
+            Open the game <LuArrowRight />
+          </Link>
+        </div>
       </section>
 
       {/* ── Footer ───────────────────────────────────────────────── */}

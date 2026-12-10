@@ -209,6 +209,12 @@
   font-weight: 800;
 }
 
+.bannerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
 .bannerSub {
   margin-top: 0.35rem;
   color: var(--text-muted);
@@ -262,6 +268,11 @@
 
   .banner {
     padding: 1.75rem;
+  }
+
+  /* Nav gets tight on phones — the install button still lives in the banner */
+  .navInstall {
+    display: none;
   }
 
   .footer {

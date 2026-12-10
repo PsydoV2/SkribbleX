@@ -58,13 +58,14 @@ export default function PlayerCard({
 
       <div className={styles.info}>
         <span className={styles.name}>
-          {player.name}
-          {isLocalUser && <span className={styles.you}>you</span>}
+          <span className={styles.nameText}>{player.name}</span>
+          {isLocalUser && !isGame && <span className={styles.you}>you</span>}
         </span>
         <span className={styles.meta}>
           {isGame ? (
             <>
               <strong>{player.score}</strong> pts
+              {isLocalUser && <span className={styles.youInline}> · you</span>}
             </>
           ) : isHost ? (
             "Host"

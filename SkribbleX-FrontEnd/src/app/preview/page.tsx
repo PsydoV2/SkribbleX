@@ -1,6 +1,8 @@
 "use client";
 // TEMPORARY visual preview harness — delete before commit
 import { useEffect, useState } from "react";
+import { MotionGlobalConfig } from "framer-motion";
+MotionGlobalConfig.instantAnimations = true; MotionGlobalConfig.skipAnimations = true;
 import LoadingScreen from "@/components/LoadingScreen";
 import UsernameInput from "@/components/UsernameInput";
 import SelectMenu from "@/components/SelectMenu";

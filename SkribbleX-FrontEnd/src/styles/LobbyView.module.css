@@ -3,7 +3,7 @@
   max-width: 1080px;
   max-height: 760px;
   align-self: center;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 300px minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   grid-template-areas:
     "top top"
@@ -245,8 +245,8 @@
 @media (max-width: 760px) {
   .grid {
     max-height: none;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(420px, 1fr);
     grid-template-areas:
       "top"
       "players"

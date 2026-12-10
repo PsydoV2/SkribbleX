@@ -4,12 +4,14 @@ import styles from "@/styles/Brand.module.css";
 interface BrandProps {
   size?: "sm" | "md" | "lg";
   className?: string;
+  /** Hide the wordmark on very narrow screens, keeping only the mark */
+  collapsible?: boolean;
 }
 
 /** The SkribbleX wordmark — a scribble mark plus "Skribble" + accent "X". */
-export default function Brand({ size = "md", className = "" }: BrandProps) {
+export default function Brand({ size = "md", className = "", collapsible = false }: BrandProps) {
   return (
-    <span className={`${styles.brand} ${styles[size]} ${className}`}>
+    <span className={`${styles.brand} ${styles[size]} ${collapsible ? styles.collapsible : ""} ${className}`}>
       <span className={styles.mark} aria-hidden>
         <svg viewBox="0 0 24 24" fill="none">
           <path

@@ -50,7 +50,6 @@ export default function WordSelectionOverlay({
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 + i * 0.06 }}
-              autoFocus={i === 0}
             >
               <span className={styles.word}>{word}</span>
               <span className={styles.len}>{word.replace(/\s/g, "").length} letters</span>

@@ -112,7 +112,7 @@ export default function LobbyView({
         {/* ── Top bar ─────────────────────────────────────────── */}
         <header className={`panel ${shell.topbar}`}>
           <div className={shell.topLeft}>
-            <Brand size="sm" />
+            <Brand size="sm" collapsible />
           </div>
 
           <div className={shell.topCenter}>

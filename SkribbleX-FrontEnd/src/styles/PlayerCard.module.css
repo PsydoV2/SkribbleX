@@ -180,3 +180,14 @@
     opacity: 1;
   }
 }
+
+.nameText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.youInline {
+  color: var(--primary);
+  font-weight: 600;
+}

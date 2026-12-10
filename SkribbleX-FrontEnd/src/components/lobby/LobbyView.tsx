@@ -9,6 +9,7 @@ import type { PublicRoom, DiscordUser, Language } from "@/types/game";
 import shell from "@/styles/Shell.module.css";
 import styles from "@/styles/LobbyView.module.css";
 import { useToast } from "@/hooks/ToastContext";
+import { copyText } from "@/lib/clipboard";
 
 interface LobbyViewProps {
   room: PublicRoom;
@@ -83,13 +84,11 @@ export default function LobbyView({
   const pillClass = (active: boolean) => (active ? "pill pillActive" : "pill");
 
   const copyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(room.roomID);
+    if (await copyText(room.roomID)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
-    } catch (err) {
-      console.error(err);
-      showToast("error", "Couldn't copy the room code");
+    } else {
+      showToast("error", `Couldn't copy — room code: ${room.roomID}`);
     }
   };
 

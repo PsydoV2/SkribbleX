@@ -7,6 +7,7 @@ import { socketService } from "@/service/socket.service";
 import { useGameSocket } from "@/hooks/useGameSocket";
 import { useToast } from "@/hooks/ToastContext";
 import ConnectionStatus from "@/components/ConnectionStatus";
+import LoadingScreen from "@/components/LoadingScreen";
 import UsernameInput from "@/components/UsernameInput";
 import SelectMenu from "@/components/SelectMenu";
 import LobbyView from "@/components/lobby/LobbyView";
@@ -41,7 +42,7 @@ export default function GamePage() {
         .then((u) => {
           const authErr = getDiscordAuthError();
           if (authErr) {
-            showToast("error", `Discord login failed (${authErr})`, 15000);
+            showToast("error", `Discord login failed (${authErr})`, 15);
           }
           setUser(u);
           setScreen("select");
@@ -192,10 +193,10 @@ export default function GamePage() {
       <ConnectionStatus isConnected={isConnected} />
 
       {screen === "loading" && (
-        <div className={styles.loading}>
-          <span className={styles.spinner} />
-          <p>Connecting to Discord…</p>
-        </div>
+        <LoadingScreen
+          title="Connecting to Discord"
+          subtitle="Verifying your account — this only takes a moment."
+        />
       )}
 
       {screen === "username" && (
@@ -203,7 +204,14 @@ export default function GamePage() {
       )}
 
       {screen === "select" && (
-        <SelectMenu createRoom={handleCreateRoom} joinRoom={handleJoinRoom} />
+        <SelectMenu
+          user={user}
+          createRoom={handleCreateRoom}
+          joinRoom={handleJoinRoom}
+          onChangeName={
+            isInDiscordActivity() ? undefined : () => setScreen("username")
+          }
+        />
       )}
 
       {screen === "lobby" && room && user && (

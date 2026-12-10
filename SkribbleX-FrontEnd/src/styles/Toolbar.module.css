@@ -2,117 +2,92 @@
 .toolbar {
   display: flex;
   align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  padding: 0.45rem 0.75rem;
-  background: var(--bg);
-  border-top: 1px solid var(--border-muted);
-  flex-wrap: wrap;
+  padding: 0.4rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-light);
+  border: 1px solid var(--border-muted);
 }
 
-/* Color swatches */
-.palette {
+.group {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  max-width: 160px;
+  align-items: center;
+  gap: 2px;
 }
 
-.swatch {
-  width: 20px;
-  height: 20px;
-  border-radius: 3px;
-  border: 2px solid transparent;
-  cursor: pointer;
-  transition:
-    transform var(--t-fast),
-    border-color var(--t-fast);
-  flex-shrink: 0;
-}
-
-.swatch:hover {
-  transform: scale(1.18);
-}
-
-.swatchActive {
-  border-color: var(--primary);
-  transform: scale(1.18);
-}
-
-/* Divider */
 .divider {
   width: 1px;
-  height: 28px;
-  background: var(--border-muted);
+  height: 24px;
+  background: var(--border);
   flex-shrink: 0;
 }
 
-/* Brush sizes */
-.sizes {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.sizeBtn {
-  width: 34px;
-  height: 34px;
+/* ── Tool buttons (brush, fill, sizes, undo, clear) ──────────────────────── */
+.tool {
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
   border-radius: var(--radius-sm);
-  background: var(--bg-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background var(--t-fast);
+  color: var(--text-muted);
+  font-size: 1.05rem;
   border: 1px solid transparent;
+  transition:
+    background var(--t-fast),
+    color var(--t-fast),
+    border-color var(--t-fast);
 }
 
-.sizeBtn:hover {
-  background: var(--border-muted);
+.tool:hover {
+  background: var(--bg-raised);
+  color: var(--text);
 }
 
-.sizeBtnActive {
-  border-color: var(--primary);
+.toolActive,
+.toolActive:hover {
   background: var(--primary-dim);
+  border-color: var(--primary-line);
+  color: var(--primary);
+}
+
+.danger:hover {
+  background: var(--danger-dim);
+  color: var(--danger);
 }
 
 .sizeDot {
-  border-radius: 50%;
   display: block;
-  min-width: 2px;
-  min-height: 2px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25);
 }
 
-/* Tool buttons (fill etc.) */
-.toolBtn {
-  padding: 0.3rem 0.5rem;
-  border-radius: var(--radius-sm);
-  background: var(--bg-light);
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background var(--t-fast);
-  border: 1px solid transparent;
+/* ── Palette ─────────────────────────────────────────────────────────────── */
+.palette {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
 }
 
-.toolBtn:hover {
-  background: var(--border-muted);
+.swatch {
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 5px;
+  background: var(--swatch);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  transition:
+    transform var(--t-fast),
+    box-shadow var(--t-fast);
 }
 
-.toolBtnActive {
-  border-color: var(--primary);
-  background: var(--primary-dim);
+.swatch:hover {
+  transform: scale(1.15);
 }
 
-/* Clear */
-.clearBtn {
-  padding: 0.3rem 0.6rem;
-  border-radius: var(--radius-sm);
-  background: var(--bg-light);
-  font-size: 1rem;
-  cursor: pointer;
-  transition: background var(--t-fast);
-  margin-left: auto;
-}
-
-.clearBtn:hover {
-  background: color-mix(in srgb, var(--danger) 20%, var(--bg-light));
+.swatchActive {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 2px var(--bg-light),
+    0 0 0 3.5px var(--primary);
 }

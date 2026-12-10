@@ -1,85 +1,289 @@
 /* src/styles/GameView.module.css */
+.grid {
+  grid-template-columns: var(--col-players) minmax(0, 1fr) var(--col-chat);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "top top top"
+    "players stage chat";
+}
 
-/* ── Top bar additions ───────────────────────────────────────────────────── */
-.wordArea {
-  font-size: 1rem;
-  letter-spacing: 0.22em;
+.players {
+  grid-area: players;
+}
+
+.chat {
+  grid-area: chat;
+}
+
+.playerList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* ── Top bar: round ──────────────────────────────────────────────────────── */
+.round {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  flex-shrink: 0;
+}
+
+.roundLabel {
+  font-size: 0.64rem;
   font-weight: 600;
-  color: var(--text);
-  text-align: center;
-  flex: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.roundValue {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.roundValue span {
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.categories {
+  min-width: 0;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border-muted);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 0 1rem;
 }
 
-.drawingLabel {
+/* ── Top bar: word / hint ────────────────────────────────────────────────── */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
   color: var(--text-muted);
-  font-style: normal;
-  font-weight: 400;
-  margin-right: 0.3rem;
+  white-space: nowrap;
 }
 
+.status :global(.spinner) {
+  color: var(--primary);
+  font-size: 0.8rem;
+}
+
+.drawWord {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  height: 2.4rem;
+  padding: 0 1rem 0 0.4rem;
+  border-radius: var(--radius-full);
+  background: var(--primary-dim);
+  border: 1px solid var(--primary-line);
+  white-space: nowrap;
+}
+
+.drawWordLabel {
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.drawWord strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--primary);
+}
+
+.hint {
+  display: inline-flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.9rem;
+  max-width: 100%;
+}
+
+.hintWord {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.hintTile {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.75rem;
+  border-bottom: 2.5px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.hintTileRevealed {
+  border-bottom-color: var(--primary);
+  color: var(--primary);
+  animation: reveal 0.35s var(--ease-out);
+}
+
+@keyframes reveal {
+  from {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+}
+
+.hintCount {
+  align-self: flex-start;
+  margin-left: -0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-dim);
+}
+
+/* ── Top bar: timer ──────────────────────────────────────────────────────── */
 .timer {
-  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.1rem;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-light);
+  border: 1px solid var(--border-muted);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  width: 3.5rem;
-  text-align: right;
-  flex-shrink: 0;
-  color: var(--text-muted);
-  transition: color var(--t-base);
+  color: var(--text);
+  transition:
+    color var(--t-base),
+    background var(--t-base),
+    border-color var(--t-base);
+}
+
+.timer svg {
+  color: var(--text-dim);
 }
 
 .timerWarn {
   color: var(--danger);
+  background: var(--danger-dim);
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+  animation: pulse 1s ease-in-out infinite;
 }
 
-/* ── Category badge (shown in player list column) ────────────────────────── */
-.categoryBadge {
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-  padding: 0.25rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-muted);
-  text-align: center;
-  word-break: break-word;
-  line-height: 1.4;
-  flex-shrink: 0;
+.timerWarn svg {
+  color: var(--danger);
 }
 
-/* ── Canvas column ───────────────────────────────────────────────────────── */
-/*
- * Key fixes:
- * 1. height: 100% fills the grid cell
- * 2. flex-direction: column — canvas grows, toolbar stays fixed height
- * 3. min-height: 0 on the canvas itself — prevents flex blowout
- * 4. overflow: hidden on the column — clips during resize transitions
- */
-.canvasCol {
-  grid-row: 2;
-  grid-column: 2;
+@keyframes pulse {
+  50% {
+    transform: scale(1.05);
+  }
+}
 
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--primary);
+  transform-origin: left;
+  transition:
+    transform 1s linear,
+    background var(--t-base);
+}
+
+.progressWarn {
+  background: var(--danger);
+}
+
+/* ── Stage (canvas) ──────────────────────────────────────────────────────── */
+.stage {
+  grid-area: stage;
   display: flex;
   flex-direction: column;
-  height: 100%;
-  overflow: hidden; /* clips canvas during ResizeObserver tick */
+  gap: 0.6rem;
+  min-height: 0;
   min-width: 0;
+  padding: 0.6rem;
+  border-radius: var(--radius-lg);
 }
 
-/* The canvas element must NOT have a fixed height — it fills remaining space */
-.canvasCol canvas {
+/* Fits the 4:3 board into whatever space is left — "object-fit: contain" */
+.boardArea {
   flex: 1;
-  min-height: 0; /* critical: prevents flex child from overflowing */
-  display: block;
-  width: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
 }
 
-/* Toolbar is flex-shrink: 0 — never squished by canvas */
-.canvasCol > *:last-child {
+.board {
+  width: min(100cqw, 100cqh * 4 / 3);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.4),
+    0 12px 32px -12px rgb(0 0 0 / 0.8);
+}
+
+.stageFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 2.95rem;
   flex-shrink: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.stageFooter svg {
+  color: var(--secondary);
+}
+
+.stageFooter strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .grid {
+    --col-players: 200px;
+    --col-chat: 240px;
+  }
+
+  .categories {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) 200px;
+    grid-template-areas:
+      "top top"
+      "stage stage"
+      "players chat";
+  }
 }

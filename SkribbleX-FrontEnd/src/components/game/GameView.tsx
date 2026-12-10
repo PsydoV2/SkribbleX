@@ -1,11 +1,12 @@
 // src/components/game/GameView.tsx
 "use client";
 import { useState, useRef, useEffect, useCallback } from "react";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { LuTimer, LuLogOut, LuPencil } from "react-icons/lu";
 import { getSocket } from "@/socket";
 import { useDrawSocket } from "@/hooks/useDrawSocket";
 import CanvasBoard, { type CanvasBoardHandle, type DrawTool } from "./CanvasBoard";
-import Toolbar from "./Toolbar";
+import Toolbar, { SIZES } from "./Toolbar";
 import GuessChat, { type ChatMessage } from "./GuessChat";
 import RoundEndOverlay from "./RoundEndOverlay";
 import GameEndScreen from "./GameEndScreen";
@@ -20,7 +21,7 @@ import {
   playTimerTick,
 } from "@/lib/sounds";
 import styles from "@/styles/GameView.module.css";
-import pageStyles from "@/styles/GamePage.module.css";
+import shell from "@/styles/Shell.module.css";
 
 interface GameViewProps {
   room: PublicRoom;
@@ -54,7 +55,7 @@ export default function GameView({
   const localPlayer = room.players.find((p) => p.socketId === socketId);
 
   const [color, setColor] = useState("#000000");
-  const [brushSize, setBrushSize] = useState(8);
+  const [brushSize, setBrushSize] = useState(SIZES[1]);
   const [tool, setTool] = useState<DrawTool>("brush");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [revealWord, setRevealWord] = useState<string | null>(null);
@@ -64,10 +65,15 @@ export default function GameView({
 
   // Timer
   const [timeLeft, setTimeLeft] = useState(room.timeLeftMs ?? 0);
+  // Full round length for the progress bar: the largest remaining time
+  // seen this round (later room updates only carry what is left).
+  const [roundTotal, setRoundTotal] = useState(room.timeLeftMs ?? 0);
+  useEffect(() => setRoundTotal(0), [room.round]);
   useEffect(() => {
     if (room.phase !== "playing") return;
     playRoundStart();
     setTimeLeft(room.timeLeftMs ?? 0);
+    setRoundTotal((t) => Math.max(t, room.timeLeftMs ?? 0));
     const id = setInterval(() => {
       setTimeLeft((t) => {
         const next = Math.max(0, t - 1000);
@@ -79,21 +85,12 @@ export default function GameView({
   }, [room.phase, room.timeLeftMs]);
   const timeSec = Math.ceil(timeLeft / 1000);
 
-  // Hint for guessers: prefer server-sent hint (with revealed letters),
-  // fall back to plain underscores based on word length
-  const hint = (() => {
-    if (currentHint) {
-      // Format: display each char with a space between, keep spaces as separators
-      return currentHint
-        .split("")
-        .map((c) => (c === " " ? "   " : c))
-        .join(" ");
-    }
-    if (room.wordLength) {
-      return Array.from({ length: room.wordLength }, () => "_").join(" ");
-    }
-    return null;
-  })();
+  // Hint for guessers: prefer the server-sent hint (with revealed letters),
+  // fall back to plain blanks based on word length. Rendered as letter tiles.
+  const hintChars: string | null =
+    currentHint ?? (room.wordLength ? "_".repeat(room.wordLength) : null);
+  const hintWords = (hintChars ?? "").split(" ").filter(Boolean).map((w) => w.split(""));
+  const letterCount = hintWords.reduce((n, w) => n + w.length, 0);
 
   const addMessage = useCallback((m: Omit<ChatMessage, "id">) => {
     setMessages((prev) => [...prev, { ...m, id: crypto.randomUUID() }]);
@@ -184,80 +181,141 @@ export default function GameView({
     sendClear();
   };
 
+
   const sorted = [...room.players].sort((a, b) => b.score - a.score);
 
   if (gameEnded) {
     return (
       <GameEndScreen
         players={endPlayers}
+        localUserId={localUser.id}
         onBackLobby={onBackLobby}
         onLeave={onLeave}
       />
     );
   }
 
-  // Active categories label (shown to all players)
-  const categoriesLabel = room.categories.join(", ");
+  const isPlaying = room.phase === "playing";
+  const progress = isPlaying && roundTotal > 0 ? timeLeft / roundTotal : 0;
+  const urgent = isPlaying && timeSec <= 10;
+  const drawer = room.players.find((p) => p.socketId === room.drawerId);
 
   return (
-    <div className={pageStyles.gamePage}>
-      <div className={pageStyles.gameFrame}>
+    <div className={shell.page}>
+      <div className={`${shell.shell} ${styles.grid}`}>
         {/* ── Top bar ──────────────────────────────────────────── */}
-        <div className={pageStyles.gameTopBar}>
-          <span>
-            Round {room.round} / {room.maxRounds}
-          </span>
+        <header className={`panel ${shell.topbar}`}>
+          <div className={shell.topLeft}>
+            <span className={styles.round}>
+              <span className={styles.roundLabel}>Round</span>
+              <span className={styles.roundValue}>
+                {room.round}
+                <span>/{room.maxRounds}</span>
+              </span>
+            </span>
+            <span className={styles.categories} title={room.categories.join(", ")}>
+              {room.categories.join(" · ")}
+            </span>
+          </div>
 
-          <span className={styles.wordArea}>
+          <div className={shell.topCenter}>
             {room.phase === "wordSelection" ? (
-              <em className={styles.drawingLabel}>
-                {isDrawer ? "Choose a word…" : "Drawer is picking a word…"}
-              </em>
+              <span className={styles.status}>
+                <span className="spinner" />
+                {isDrawer
+                  ? "Pick a word to draw"
+                  : `${drawer?.name ?? "The drawer"} is picking a word`}
+              </span>
             ) : isDrawer && drawerWord ? (
-              <>
-                <em className={styles.drawingLabel}>Draw: </em>
+              <span className={styles.drawWord}>
+                <span className={styles.drawWordLabel}>Draw</span>
                 <strong>{drawerWord}</strong>
-              </>
-            ) : (
-              (hint ?? "…")
-            )}
-          </span>
+              </span>
+            ) : hintChars ? (
+              <span className={styles.hint} aria-label={`Word with ${letterCount} letters`}>
+                {hintWords.map((word, wi) => (
+                  <span key={wi} className={styles.hintWord}>
+                    {word.map((c, ci) => (
+                      <span
+                        key={ci}
+                        className={`${styles.hintTile} ${c !== "_" ? styles.hintTileRevealed : ""}`}
+                      >
+                        {c !== "_" ? c : ""}
+                      </span>
+                    ))}
+                  </span>
+                ))}
+                <sup className={styles.hintCount}>{letterCount}</sup>
+              </span>
+            ) : null}
+          </div>
 
+          <div className={shell.topRight}>
+            {isPlaying && (
+              <span className={`${styles.timer} ${urgent ? styles.timerWarn : ""}`}>
+                <LuTimer />
+                <span>{timeSec}</span>
+              </span>
+            )}
+            <button
+              className="iconBtn"
+              onClick={onLeave}
+              title="Leave game"
+              aria-label="Leave game"
+            >
+              <LuLogOut />
+            </button>
+          </div>
+
+          {/* Round timer progress */}
           <span
-            className={`${styles.timer} ${timeSec <= 10 && room.phase === "playing" ? styles.timerWarn : ""}`}
-          >
-            {room.phase === "playing" ? `${timeSec}s` : ""}
-          </span>
-        </div>
+            className={`${styles.progress} ${urgent ? styles.progressWarn : ""}`}
+            style={{ transform: `scaleX(${progress})` }}
+            aria-hidden
+          />
+        </header>
 
         {/* ── Left: players ────────────────────────────────────── */}
-        <div className={pageStyles.gamePlayerList}>
-          <div className={styles.categoryBadge}>{categoriesLabel}</div>
-          {sorted.map((p) => (
-            <PlayerCard
-              key={p.playerID}
-              player={p}
-              isHost={room.hostId === p.socketId}
-              isLocalUser={p.playerID === localUser.id}
-              isDrawer={room.drawerId === p.socketId}
-              isInVoice={voiceParticipantIds.has(p.playerID)}
-            />
-          ))}
-        </div>
+        <aside className={`panel ${shell.column} ${styles.players}`}>
+          <div className={shell.columnHead}>
+            <h3 className={shell.columnTitle}>
+              Players <span className={shell.count}>{room.players.length}</span>
+            </h3>
+          </div>
+          <div className={`${shell.columnBody} ${styles.playerList}`}>
+            {sorted.map((p, i) => (
+              <motion.div key={p.playerID} layout transition={{ duration: 0.3 }}>
+                <PlayerCard
+                  player={p}
+                  variant="game"
+                  rank={i + 1}
+                  isHost={room.hostId === p.socketId}
+                  isLocalUser={p.playerID === localUser.id}
+                  isDrawer={room.drawerId === p.socketId}
+                  isInVoice={voiceParticipantIds.has(p.playerID)}
+                />
+              </motion.div>
+            ))}
+          </div>
+        </aside>
 
         {/* ── Center: canvas + toolbar ─────────────────────────── */}
-        <div className={styles.canvasCol}>
-          <CanvasBoard
-            ref={canvasRef}
-            isDrawer={isDrawer && room.phase === "playing"}
-            color={color}
-            brushSize={brushSize}
-            tool={tool}
-            onStroke={sendStroke}
-            onClear={sendClear}
-            onFill={sendFill}
-          />
-          {isDrawer && room.phase === "playing" && (
+        <main className={`panel ${styles.stage}`}>
+          <div className={styles.boardArea}>
+            <div className={styles.board}>
+              <CanvasBoard
+                ref={canvasRef}
+                isDrawer={isDrawer && isPlaying}
+                color={color}
+                brushSize={brushSize}
+                tool={tool}
+                onStroke={sendStroke}
+                onClear={sendClear}
+                onFill={sendFill}
+              />
+            </div>
+          </div>
+          {isDrawer && isPlaying ? (
             <Toolbar
               color={color}
               brushSize={brushSize}
@@ -265,13 +323,24 @@ export default function GameView({
               onColor={(c) => { setColor(c); setTool("brush"); }}
               onSize={(s) => { setBrushSize(s); setTool("brush"); }}
               onTool={setTool}
+              onUndo={sendUndo}
               onClear={handleClear}
             />
+          ) : (
+            <div className={styles.stageFooter}>
+              {isPlaying && drawer ? (
+                <>
+                  <LuPencil /> <strong>{drawer.name}</strong> is drawing
+                </>
+              ) : (
+                " "
+              )}
+            </div>
           )}
-        </div>
+        </main>
 
         {/* ── Right: guess chat ─────────────────────────────────── */}
-        <div className={pageStyles.gameGuessChat}>
+        <aside className={`panel ${shell.column} ${styles.chat}`}>
           <GuessChat
             roomID={room.roomID}
             phase={room.phase}
@@ -279,7 +348,7 @@ export default function GameView({
             hasGuessed={localPlayer?.hasGuessed ?? false}
             messages={messages}
           />
-        </div>
+        </aside>
       </div>
 
       {/* ── Overlays ──────────────────────────────────────────────── */}

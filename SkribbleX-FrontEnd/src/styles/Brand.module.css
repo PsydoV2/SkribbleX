@@ -1,0 +1,48 @@
+/* src/styles/Brand.module.css */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text);
+  user-select: none;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 1.75em;
+  height: 1.75em;
+  border-radius: 0.5em;
+  background: var(--primary);
+  color: var(--primary-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    0 4px 14px -4px color-mix(in srgb, var(--primary) 70%, transparent);
+  transform: rotate(-6deg);
+  flex-shrink: 0;
+}
+
+.mark svg {
+  width: 72%;
+  height: 72%;
+}
+
+.x {
+  color: var(--primary);
+}
+
+.sm {
+  font-size: 1.05rem;
+}
+
+.md {
+  font-size: 1.4rem;
+}
+
+.lg {
+  font-size: 2.1rem;
+}

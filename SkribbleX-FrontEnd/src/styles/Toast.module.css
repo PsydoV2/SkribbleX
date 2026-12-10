@@ -1,46 +1,81 @@
 /* src/styles/Toast.module.css */
 .toastContainer {
   position: fixed;
-  bottom: 2rem;
+  bottom: 1.25rem;
   left: 50%;
   transform: translateX(-50%);
+  width: min(420px, calc(100vw - 2rem));
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  gap: 0.5rem;
   z-index: 9999;
   pointer-events: none;
 }
 
 .toast {
+  --accent: var(--info);
   pointer-events: auto;
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-md);
-  min-width: 100px;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: 100%;
+  padding: 0.6rem 0.6rem 0.6rem 0.8rem;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(12px);
   color: var(--text);
-  backdrop-filter: blur(4px);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  font-size: 1rem;
+}
+
+.message {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
+  transition:
+    color var(--t-fast),
+    background var(--t-fast);
+}
+
+.close:hover {
+  color: var(--text);
+  background: var(--bg-light);
 }
 
 .success {
-  outline: 1px solid var(--success);
-  background-color: var(--successToast);
-  box-shadow: var(--glow-success);
+  --accent: var(--success);
 }
-
 .error {
-  outline: 1px solid var(--danger);
-  background-color: var(--dangerToast);
-  box-shadow: var(--glow-danger);
+  --accent: var(--danger);
 }
-
 .info {
-  outline: 1px solid var(--info);
-  background-color: var(--infoToast);
-  box-shadow: var(--glow-info);
+  --accent: var(--info);
 }
-
 .warning {
-  outline: 1px solid var(--warning);
-  background-color: var(--warningToast);
-  box-shadow: var(--glow-warning);
+  --accent: var(--warning);
 }

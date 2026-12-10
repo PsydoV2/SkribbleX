@@ -1,42 +1,5 @@
-/* src/styles/Toast.module.css */
-.toastContainer {
-  position: fixed;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  z-index: 9999;
-  pointer-events: none;
-}
-
-.toast {
-  pointer-events: auto;
-  padding: 0.5rem 1rem;
-  border-radius: 1rem;
-  min-width: 100px;
-  text-align: center;
-  color: var(--text);
-  backdrop-filter: blur(4px);
-}
-
-.success {
-  outline: 1px solid var(--success);
-  box-shadow: var(--glow-success);
-}
-
-.error {
-  outline: 1px solid var(--danger);
-  box-shadow: var(--glow-danger);
-}
-
-.info {
-  outline: 1px solid var(--info);
-  box-shadow: var(--glow-info);
-}
-
-.warning {
-  outline: 1px solid var(--warning);
-  box-shadow: var(--glow-warning);
+/* src/app/game/game.module.css */
+.root {
+  min-height: 100dvh;
+  width: 100%;
 }

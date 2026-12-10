@@ -12,6 +12,10 @@ import styles from "@/styles/CanvasBoard.module.css";
 
 export type DrawTool = "brush" | "fill";
 
+/** Internal drawing resolution — shared by all clients (4:3). */
+export const CANVAS_W = 1200;
+export const CANVAS_H = 900;
+
 export interface CanvasBoardHandle {
   clear: () => void;
   applyStrokes: (payload: ReceivedStrokePayload) => void;
@@ -180,27 +184,16 @@ const CanvasBoard = forwardRef<CanvasBoardHandle, CanvasBoardProps>(
       },
     }));
 
-    // Resize observer — keeps canvas pixel size = CSS size
-    useEffect(() => {
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const ro = new ResizeObserver(() => {
-        const ctx = canvas.getContext("2d");
-        const imgData = ctx?.getImageData(0, 0, canvas.width, canvas.height);
-        canvas.width = canvas.offsetWidth;
-        canvas.height = canvas.offsetHeight;
-        if (imgData) ctx?.putImageData(imgData, 0, 0);
-      });
-      ro.observe(canvas);
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-      return () => ro.disconnect();
-    }, []);
-
+    // The canvas has a fixed internal resolution (CANVAS_W × CANVAS_H) and is
+    // only scaled by CSS. Every client therefore works in the same coordinate
+    // space, no matter how large the board is on their screen.
     const getPos = useCallback(
       (e: MouseEvent | Touch): { x: number; y: number } => {
         const rect = canvasRef.current!.getBoundingClientRect();
-        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * CANVAS_W,
+          y: ((e.clientY - rect.top) / rect.height) * CANVAS_H,
+        };
       },
       [],
     );
@@ -302,6 +295,8 @@ const CanvasBoard = forwardRef<CanvasBoardHandle, CanvasBoardProps>(
     return (
       <canvas
         ref={canvasRef}
+        width={CANVAS_W}
+        height={CANVAS_H}
         className={`${styles.canvas} ${isDrawer ? styles.drawing : styles.watching}`}
       />
     );

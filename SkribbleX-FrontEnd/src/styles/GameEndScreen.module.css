@@ -2,113 +2,197 @@
 .screen {
   position: fixed;
   inset: 0;
-  background: var(--bg-dark);
-  display: flex;
-  align-items: center;
-  justify-content: center;
   z-index: 300;
+  overflow-y: auto;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(10px);
 }
 
 .card {
-  background: var(--bg);
-  border: 1px solid var(--border-muted);
-  border-radius: var(--radius-xl);
-  padding: 2.5rem 3rem;
-  text-align: center;
-  min-width: 340px;
+  width: 100%;
+  max-width: 520px;
+  padding: 2rem 1.75rem 1.75rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 1.75rem;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.trophy {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-bottom: 0.25rem;
+  border-radius: 16px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-size: 1.5rem;
+  transform: rotate(-6deg);
+  box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--primary) 80%, transparent);
 }
 
 .title {
-  font-size: 2rem;
-  font-weight: 900;
-  color: var(--primary);
-  letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
 }
 
+.winner {
+  color: var(--primary);
+}
+
+/* ── Podium ──────────────────────────────────────────────────────────────── */
 .podium {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: 0.5rem;
+}
+
+.step {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  width: 100%;
-  border-top: 1px solid var(--border-muted);
-  padding-top: 1rem;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
 }
 
-.podiumItem {
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  object-fit: cover;
+  background: var(--bg-light);
+  border: 2px solid var(--border);
+  margin-bottom: 0.2rem;
+}
+
+.place1 .avatar {
+  width: 64px;
+  height: 64px;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-dim);
+}
+
+.stepName {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 100%;
+  font-size: 0.88rem;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stepScore {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.block {
+  width: 100%;
+  margin-top: 0.4rem;
+  display: grid;
+  place-items: start center;
+  padding-top: 0.6rem;
+  border-radius: var(--radius-md) var(--radius-md) 4px 4px;
+  background: linear-gradient(var(--bg-raised), var(--bg-light));
+  border: 1px solid var(--border-muted);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.place1 .block {
+  height: 96px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--primary) 26%, var(--bg-light)),
+    var(--bg-light)
+  );
+  border-color: var(--primary-line);
+  color: var(--primary);
+}
+
+.place2 .block {
+  height: 68px;
+}
+
+.place3 .block {
+  height: 48px;
+}
+
+/* ── Rest ────────────────────────────────────────────────────────────────── */
+.rest {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: -0.75rem;
+}
+
+.restRow {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-md);
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
   background: var(--bg-light);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
 }
 
-.first {
-  background: var(--primary-dim);
-  border: 1px solid var(--primary);
+.restRank {
+  width: 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-dim);
 }
 
-.medal {
-  font-size: 1.2rem;
-  min-width: 1.6rem;
-}
-
-.podiumName {
+.restName {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
   text-align: left;
-  font-weight: 600;
-  color: var(--text);
 }
 
-.podiumScore {
+.restScore {
+  font-family: var(--font-mono);
   font-weight: 700;
+}
+
+.you {
+  flex-shrink: 0;
+  padding: 0 0.3rem;
+  border-radius: 4px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  background: var(--primary-dim);
   color: var(--primary);
 }
 
+/* ── Actions ─────────────────────────────────────────────────────────────── */
 .actions {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
   width: 100%;
-}
-
-.lobbyBtn {
-  flex: 1;
-  padding: 0.7rem 1rem;
-  border-radius: var(--radius-lg);
-  background: var(--primary);
-  color: var(--bg-dark);
-  font-size: 0.95rem;
-  font-weight: 800;
-  cursor: pointer;
-  transition: opacity var(--t-base);
-}
-
-.lobbyBtn:hover {
-  opacity: 0.85;
-}
-
-.leaveBtn {
-  padding: 0.7rem 1.25rem;
-  border-radius: var(--radius-lg);
-  background: var(--bg-light);
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  border: 1px solid var(--border-muted);
-  transition:
-    background var(--t-base),
-    color var(--t-base);
-}
-
-.leaveBtn:hover {
-  background: color-mix(in srgb, var(--danger) 15%, var(--bg-light));
-  color: var(--danger);
-  border-color: var(--danger);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
 }

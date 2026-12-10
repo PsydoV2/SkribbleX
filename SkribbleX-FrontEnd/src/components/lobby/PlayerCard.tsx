@@ -1,6 +1,6 @@
 // src/components/lobby/PlayerCard.tsx
 "use client";
-import Image from "next/image";
+import { LuCrown, LuPencil, LuMic, LuCheck, LuX } from "react-icons/lu";
 import { avatarUrl } from "@/lib/discord";
 import type { Player } from "@/types/game";
 import styles from "@/styles/PlayerCard.module.css";
@@ -11,6 +11,10 @@ interface PlayerCardProps {
   isLocalUser: boolean;
   isDrawer: boolean;
   isInVoice?: boolean;
+  /** 1-based leaderboard position — shown in-game */
+  rank?: number;
+  /** "lobby" hides the score, "game" shows rank + score */
+  variant?: "lobby" | "game";
   onKick?: () => void;
 }
 
@@ -20,33 +24,34 @@ export default function PlayerCard({
   isLocalUser,
   isDrawer,
   isInVoice = false,
+  rank,
+  variant = "lobby",
   onKick,
 }: PlayerCardProps) {
   const avatar = avatarUrl(player.playerID, player.avatar);
+  const isGame = variant === "game";
+
+  const classes = [
+    styles.card,
+    isLocalUser && styles.self,
+    isGame && isDrawer && styles.drawer,
+    isGame && player.hasGuessed && styles.guessed,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <div
-      className={`${styles.card} ${isLocalUser ? styles.self : ""} ${
-        isDrawer ? styles.drawer : ""
-      }`}
-    >
+    <div className={classes}>
+      {isGame && rank !== undefined && (
+        <span className={`${styles.rank} ${rank === 1 ? styles.rankFirst : ""}`}>{rank}</span>
+      )}
+
       <div className={styles.avatarWrap}>
-        <Image
-          src={avatar}
-          alt={player.name}
-          width={36}
-          height={36}
-          className={styles.avatar}
-          unoptimized // Discord CDN already serves optimised sizes
-        />
-        {isHost && (
-          <span className={styles.badge} title="Host">
-            👑
-          </span>
-        )}
-        {isDrawer && (
-          <span className={styles.badge} title="Drawing">
-            ✏️
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={avatar} alt="" width={36} height={36} className={styles.avatar} />
+        {isInVoice && (
+          <span className={styles.voice} title="In voice channel">
+            <LuMic />
           </span>
         )}
       </div>
@@ -54,22 +59,48 @@ export default function PlayerCard({
       <div className={styles.info}>
         <span className={styles.name}>
           {player.name}
-          {isLocalUser && <em className={styles.you}> (you)</em>}
+          {isLocalUser && <span className={styles.you}>you</span>}
         </span>
-        <span className={styles.score}>{player.score} pts</span>
+        <span className={styles.meta}>
+          {isGame ? (
+            <>
+              <strong>{player.score}</strong> pts
+            </>
+          ) : isHost ? (
+            "Host"
+          ) : (
+            "Player"
+          )}
+        </span>
       </div>
 
-      {player.hasGuessed && <span className={styles.guessed}>✓</span>}
-      {isInVoice && (
-        <span className={styles.voiceBadge} title="In voice channel">
-          🎤
-        </span>
-      )}
-      {onKick && (
-        <button className={styles.kickBtn} onClick={onKick} title="Kick player">
-          ✕
-        </button>
-      )}
+      <div className={styles.badges}>
+        {isHost && (
+          <span className={`${styles.badge} ${styles.badgeHost}`} title="Host">
+            <LuCrown />
+          </span>
+        )}
+        {isGame && isDrawer && (
+          <span className={`${styles.badge} ${styles.badgeDrawer}`} title="Drawing">
+            <LuPencil />
+          </span>
+        )}
+        {isGame && player.hasGuessed && (
+          <span className={`${styles.badge} ${styles.badgeGuessed}`} title="Guessed it">
+            <LuCheck />
+          </span>
+        )}
+        {onKick && (
+          <button
+            className={styles.kickBtn}
+            onClick={onKick}
+            title={`Kick ${player.name}`}
+            aria-label={`Kick ${player.name}`}
+          >
+            <LuX />
+          </button>
+        )}
+      </div>
     </div>
   );
 }

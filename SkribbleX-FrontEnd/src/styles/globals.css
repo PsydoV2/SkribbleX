@@ -1,64 +1,80 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+/* ═══════════════════════════════════════════════════════════════════════════
+   SkribbleX — design system
+   One set of tokens + a handful of shared primitives (.btn, .panel, .pill,
+   .field, .eyebrow, .spinner …). Every screen builds on these, so the whole
+   app reads as one product.
+   ═══════════════════════════════════════════════════════════════════════════ */
 
-/* ─── Design Tokens ──────────────────────────────────────────────────────── */
 :root {
-  /* Backgrounds */
-  --bg-dark: #030303;
-  --bg: hsl(300 0% 8%);
-  --bg-light: hsl(0 0% 12%);
-  --bg-raised: hsl(0 0% 15%);
+  /* ── Surfaces (neutral dark, slightly warm) ─────────────────────────── */
+  --bg-dark: #08080a; /* page */
+  --bg: #111113; /* panels */
+  --bg-light: #18181b; /* inputs, list rows */
+  --bg-raised: #222226; /* hover */
+  --bg-overlay: rgb(6 6 8 / 0.72);
 
-  /* Text */
-  --text: hsl(300 0% 95%);
-  --text-muted: hsl(300 0% 60%);
-  --text-dim: hsl(300 0% 40%);
+  /* ── Lines ───────────────────────────────────────────────────────────── */
+  --border-muted: rgb(255 255 255 / 0.07);
+  --border: rgb(255 255 255 / 0.12);
+  --border-strong: rgb(255 255 255 / 0.2);
 
-  /* Borders */
-  --border: hsl(0 0% 28%);
-  --border-muted: hsl(300 0% 18%);
+  /* ── Text ────────────────────────────────────────────────────────────── */
+  --text: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --text-dim: #6b6b75;
 
-  /* Brand */
-  --primary: hsl(48, 100%, 51%);
-  --primary-dim: color-mix(in srgb, var(--primary) 15%, transparent);
-  --secondary: hsl(221, 81%, 46%);
-  --secondary-dim: color-mix(in srgb, var(--secondary) 15%, transparent);
+  /* ── Brand ───────────────────────────────────────────────────────────── */
+  --primary: hsl(47 100% 51%);
+  --primary-hover: hsl(47 100% 58%);
+  --primary-ink: #171204; /* text on primary */
+  --primary-dim: color-mix(in srgb, var(--primary) 12%, transparent);
+  --primary-line: color-mix(in srgb, var(--primary) 40%, transparent);
+  --secondary: hsl(221 83% 60%);
+  --secondary-dim: color-mix(in srgb, var(--secondary) 14%, transparent);
+  --secondary-line: color-mix(in srgb, var(--secondary) 45%, transparent);
 
-  /* Semantic */
-  --danger: hsl(0, 100%, 61%);
-  --dangerToast: rgb(255, 56, 56, 0.3);
-  --warning: hsl(42, 100%, 50%);
-  --warningToast: rgb(255, 179, 0, 0.3);
-  --success: rgb(45, 124, 0);
-  --successToast: rgba(24, 65, 1, 0.3);
-  --info: hsl(195, 100%, 59%);
-  --infoToast: rgb(46, 203, 255, 0.3);
+  /* ── Semantic ────────────────────────────────────────────────────────── */
+  --success: hsl(142 64% 50%);
+  --success-dim: color-mix(in srgb, var(--success) 13%, transparent);
+  --danger: hsl(0 84% 63%);
+  --danger-dim: color-mix(in srgb, var(--danger) 13%, transparent);
+  --warning: hsl(36 96% 56%);
+  --warning-dim: color-mix(in srgb, var(--warning) 13%, transparent);
+  --info: hsl(199 89% 62%);
+  --info-dim: color-mix(in srgb, var(--info) 13%, transparent);
 
-  /* Layout — game frame */
-  --frame-max-w: 1200px;
-  --frame-h: 600px;
-  --topbar-h: 50px;
-  --col-players: 200px; /* fixed — player list never grows */
-  --col-chat: 220px; /* fixed — chat never grows */
+  /* ── Type ────────────────────────────────────────────────────────────── */
+  --font-sans: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-bricolage), var(--font-sans);
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* ── Layout ──────────────────────────────────────────────────────────── */
+  --shell-max-w: 1360px;
+  --shell-gap: 10px;
+  --col-players: 232px;
+  --col-chat: 280px;
+  --topbar-h: 60px;
   --panel-pad: 1rem;
   --panel-pad-lg: 1.25rem;
 
-  /* Radii */
-  --radius-sm: 0.4rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
+  /* ── Radii ───────────────────────────────────────────────────────────── */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
 
-  /* Transitions */
-  --t-fast: 0.12s ease;
-  --t-base: 0.15s ease;
-  --t-slow: 0.25s ease;
+  /* ── Motion ──────────────────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 0.12s var(--ease-out);
+  --t-base: 0.18s var(--ease-out);
+  --t-slow: 0.3s var(--ease-out);
 
-  /* Shadows / glows */
-  --glow-primary: 0 0 10px 1px var(--primary);
-  --glow-danger: 0 0 10px 1px var(--danger);
-  --glow-success: 0 0 10px 1px var(--success);
-  --glow-info: 0 0 10px 1px var(--info);
-  --glow-warning: 0 0 10px 1px var(--warning);
+  /* ── Elevation ───────────────────────────────────────────────────────── */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 8px 24px -6px rgb(0 0 0 / 0.55);
+  --shadow-lg: 0 24px 64px -12px rgb(0 0 0 / 0.7), 0 0 0 1px var(--border-muted);
+  --ring: 0 0 0 3px color-mix(in srgb, var(--primary) 35%, transparent);
 }
 
 /* ─── Reset ──────────────────────────────────────────────────────────────── */
@@ -74,34 +90,42 @@
 html {
   min-height: 100%;
   color-scheme: dark;
-
   background-color: var(--bg-dark);
-  background-image:
-    radial-gradient(transparent, var(--bg-dark)),
-    linear-gradient(var(--bg) 1px, transparent 1px),
-    linear-gradient(90deg, var(--bg) 1px, transparent 1px);
-  background-size:
-    100% 100%,
-    20px 20px,
-    20px 20px;
 }
 
 body {
-  margin: 0;
-  min-height: 100%;
+  min-height: 100dvh;
   max-width: 100vw;
   overflow-x: hidden;
-
   color: var(--text);
-  background: transparent;
-
-  font-family: "Roboto", Arial, Helvetica, sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-  font-variation-settings: "wdth" 100;
-
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+
+  /* Paper-dot grid + a soft brand glow at the top */
+  background-color: var(--bg-dark);
+  background-image:
+    radial-gradient(
+      1200px 600px at 50% -200px,
+      color-mix(in srgb, var(--primary) 7%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    22px 22px;
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 
 a {
@@ -111,60 +135,292 @@ a {
 
 button {
   border: none;
-  font-family: inherit;
-  font-size: inherit;
+  font: inherit;
   color: inherit;
   background: none;
   cursor: pointer;
 }
 
-/* ─── Shared component patterns ──────────────────────────────────────────── */
+input {
+  font: inherit;
+  color: inherit;
+}
 
-/* Pill toggle button — used in Lobby settings and toolbars */
-.pill {
-  padding: 0.3rem 0.75rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.78rem;
-  font-weight: 500;
-  background: var(--bg-light);
-  color: var(--text-muted);
-  cursor: pointer;
+:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+/* Thin, quiet scrollbars everywhere */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ═══ Shared primitives ═════════════════════════════════════════════════════ */
+
+/* Full-viewport centred stage for single-card screens */
+.screen {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem 1.25rem;
+}
+
+/* Panel — the one surface style used by every card / column */
+.panel {
+  background: var(--bg);
   border: 1px solid var(--border-muted);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+/* Small all-caps label above a block */
+.eyebrow,
+.sectionLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1.1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition:
+    background var(--t-fast),
+    border-color var(--t-fast),
+    color var(--t-fast),
+    transform var(--t-fast),
+    opacity var(--t-fast);
+  user-select: none;
+}
+.btn svg {
+  font-size: 1.05em;
+  flex-shrink: 0;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btnLg {
+  height: 3rem;
+  padding: 0 1.5rem;
+  font-size: 0.98rem;
+  border-radius: var(--radius-lg);
+}
+.btnSm {
+  height: 2rem;
+  padding: 0 0.75rem;
+  font-size: 0.8rem;
+  border-radius: var(--radius-sm);
+}
+.btnBlock {
+  width: 100%;
+}
+
+.btnPrimary {
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 6px 20px -8px color-mix(in srgb, var(--primary) 70%, transparent);
+}
+.btnPrimary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.btnSecondary {
+  background: var(--bg-light);
+  border-color: var(--border);
+  color: var(--text);
+}
+.btnSecondary:hover:not(:disabled) {
+  background: var(--bg-raised);
+  border-color: var(--border-strong);
+}
+
+.btnGhost {
+  color: var(--text-muted);
+}
+.btnGhost:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--bg-light);
+}
+
+.btnDanger {
+  color: var(--text-muted);
+}
+.btnDanger:hover:not(:disabled) {
+  color: var(--danger);
+  background: var(--danger-dim);
+}
+
+/* Square icon-only button */
+.iconBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  border: 1px solid transparent;
   transition:
     background var(--t-fast),
     color var(--t-fast),
     border-color var(--t-fast);
-  white-space: nowrap;
-  font-family: inherit;
+}
+.iconBtn:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--bg-light);
+}
+.iconBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
+/* ── Pill toggle (settings, filters) ─────────────────────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.1rem;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: var(--bg-light);
+  color: var(--text-muted);
+  border: 1px solid var(--border-muted);
+  white-space: nowrap;
+  transition:
+    background var(--t-fast),
+    color var(--t-fast),
+    border-color var(--t-fast);
+}
 .pill:hover:not(:disabled) {
-  background: var(--border-muted);
+  background: var(--bg-raised);
   color: var(--text);
 }
-
 .pill.pillActive {
   background: var(--primary-dim);
   color: var(--primary);
-  border-color: var(--primary);
-  font-weight: 700;
+  border-color: var(--primary-line);
+  font-weight: 600;
 }
-
 .pill:disabled {
   cursor: default;
-  opacity: 0.7;
+}
+.pill:disabled:not(.pillActive) {
+  opacity: 0.55;
 }
 
-/* Section label — small all-caps header above a block */
-.sectionLabel {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+/* ── Text field ──────────────────────────────────────────────────────────── */
+.field {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0 0.95rem;
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  font-size: 0.95rem;
+  outline: none;
+  transition:
+    border-color var(--t-fast),
+    box-shadow var(--t-fast),
+    background var(--t-fast);
+}
+.field::placeholder {
+  color: var(--text-dim);
+}
+.field:focus {
+  border-color: var(--primary-line);
+  box-shadow: var(--ring);
+  background: var(--bg-raised);
+}
+.field:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Badge / chip ────────────────────────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 1.6rem;
+  padding: 0 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--bg-light);
+  border: 1px solid var(--border-muted);
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
-/* ─── Utility ────────────────────────────────────────────────────────────── */
-.roboto {
-  font-family: "Roboto", sans-serif;
+/* ── Spinner ─────────────────────────────────────────────────────────────── */
+.spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
